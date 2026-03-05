@@ -1,8 +1,5 @@
-# 📋 Sistema de Gestión de Boletería - Backlog de Historias de Usuario
+Sistema de Gestión de Boletería
 
-A continuación se presentan las 15 historias de usuario que componen el núcleo del sistema, diseñadas bajo la metodología **INVEST**.
-
-## 📊 Índice de Historias (Backlog)
 
 | Código | Nombre | PU | Prioridad | Responsable |
 | :--- | :--- | :--- | :--- | :--- |
