@@ -1,195 +1,183 @@
-# Sistema de Gestión de Boletería - Especificación Detallada (15 HUs)
+# 📋 Sistema de Gestión de Boletería - Backlog de Historias de Usuario
 
-## Índice de Historias (Backlog)
+A continuación se presentan las 15 historias de usuario que componen el núcleo del sistema, diseñadas bajo la metodología **INVEST**.
+
+## 📊 Índice de Historias (Backlog)
+
 | Código | Nombre | PU | Prioridad | Responsable |
 | :--- | :--- | :--- | :--- | :--- |
-| [HU001](#hu001-registro-de-información-logística-del-evento) | Registro logístico de evento | S | Alta | @Cristhian Corredor |
-| [HU002](#hu002-gestión-de-aforo-y-capacidad-máxima) | Gestión de aforo máximo | S | Alta | @Cristhian Corredor |
-| [HU003](#hu003-configuración-de-localidades-y-precios) | Configuración de precios | M | Alta | @Cristhian Corredor |
-| [HU004](#hu004-control-de-restricción-técnica-de-inventario) | Restricción de 10k boletas | XS | Alta | @Cristhian Corredor |
-| [HU005](#hu005-catálogo-público-de-eventos-activos) | Catálogo de eventos | M | Media | @Cristhian Corredor |
-| [HU006](#hu006-disponibilidad-dinámica-por-ubicación) | Disponibilidad por zona | S | Media | @Cristhian Corredor |
-| [HU007](#hu007-selección-multizona-en-la-reserva) | Reserva multizona | L | Alta | @Cristhian Corredor |
-| [HU008](#hu008-captura-de-datos-personales-del-cliente) | Captura de datos cliente | S | Alta | @Sebastian Idarraga |
-| [HU009](#hu009-límite-de-compra-por-identificación) | Límite de 10 boletas/user | S | Alta | @Sebastian Idarraga |
-| [HU010](#hu010-pasarela-de-selección-de-métodos-de-pago) | Métodos de pago | M | Alta | @Sebastian Idarraga |
-| [HU011](#hu011-temporizador-de-reserva-y-bloqueo-de-stock) | Temporizador 24h | L | Media | @Sebastian Idarraga |
-| [HU012](#hu012-módulo-de-reporte-de-comprobante-de-pago) | Reporte de comprobante | M | Alta | @Sebastian Idarraga |
-| [HU013](#hu013-validación-y-conciliación-de-pagos-exitosos) | Conciliación de pago | L | Alta | @Sebastian Idarraga |
-| [HU014](#hu014-historial-de-transacciones-y-estados) | Historial de usuario | M | Baja | @Sebastian Idarraga |
-| [HU015](#hu015-documentación-técnica-del-modelo-de-clases) | Diagrama de clases | M | Media | @Sebastian Idarraga |
+| [HU001](#hu001-definición-de-identidad-y-logística) | Definición logística del evento | S | Alta | @Cristhian Corredor |
+| [HU002](#hu002-configuración-de-capacidad-de-aforo) | Configuración de aforo total | S | Alta | @Cristhian Corredor |
+| [HU003](#hu003-segmentación-de-localidades-y-precios) | Segmentación de localidades | M | Alta | @Cristhian Corredor |
+| [HU004](#hu004-validación-de-integridad-de-inventario) | Validación límite 10k boletas | XS | Alta | @Cristhian Corredor |
+| [HU005](#hu005-catálogo-maestro-de-eventos-activos) | Catálogo maestro de eventos | M | Media | @Cristhian Corredor |
+| [HU006](#hu006-monitor-de-disponibilidad-por-zona) | Monitor de stock por zona | S | Media | @Cristhian Corredor |
+| [HU007](#hu007-gestión-de-reserva-multizona) | Reserva multizona | L | Alta | @Cristhian Corredor |
+| [HU008](#hu008-captura-de-identidad-del-comprador) | Captura identidad comprador | S | Alta | @Sebastian Idarraga |
+| [HU009](#hu009-control-de-políticas-anti-acaparamiento) | Límite 10 boletas por usuario | S | Alta | @Sebastian Idarraga |
+| [HU010](#hu010-interfaz-de-pasarela-de-pagos) | Interfaz de medios de pago | M | Alta | @Sebastian Idarraga |
+| [HU011](#hu011-sistema-de-cronometría-de-reservas) | Cronometría de reserva (24h) | L | Media | @Sebastian Idarraga |
+| [HU012](#hu012-módulo-de-notificación-de-pago) | Módulo de reporte de pago | M | Alta | @Sebastian Idarraga |
+| [HU013](#hu013-motor-de-conciliación-financiera) | Motor de conciliación | L | Alta | @Sebastian Idarraga |
+| [HU014](#hu014-tablero-de-historial-y-trazabilidad) | Trazabilidad de compras | M | Baja | @Sebastian Idarraga |
+| [HU015](#hu015-documentación-del-modelo-conceptual) | Diagrama de clases UML | M | Media | @Sebastian Idarraga |
 
 ---
 
-## HU001: Registro de información logística del evento
+## HU001: Definición de Identidad y Logística
 | Identificador | HU001 |
 | :--- | :--- |
-| **Nombre** | Registro logístico del evento |
-| **Descripción** | **Como** administrador del sistema, **quiero** registrar los datos básicos de un evento (Nombre, Fecha, Hora, Lugar y Patrocinador), **para** que el evento tenga una identidad clara y los usuarios puedan identificarlo fácilmente en el portal de ventas. El sistema debe asegurar que no existan campos vacíos para garantizar la integridad de la información. |
-| **Criterios de aceptación** | * El sistema debe validar que el nombre del evento sea único.<br>* La fecha del evento no puede ser anterior a la fecha actual del servidor.<br>* Se debe confirmar el guardado mediante un mensaje de éxito. |
+| **Nombre** | Definición logística del evento |
+| **Descripción** | **Como** administrador del sistema, **quiero** registrar los atributos logísticos esenciales (Nombre, Fecha, Hora, Lugar y Patrocinador), **para** que el evento sea correctamente identificado y promocionado. Se requiere una validación estricta de formatos de fecha y campos obligatorios para evitar inconsistencias en el catálogo público. |
+| **Criterios de aceptación** | * El sistema debe impedir el guardado si hay campos nulos.<br>* El campo Fecha debe usar el formato (DD/MM/AAAA) y ser superior al día actual.<br>* Se debe confirmar la creación con un ID único generado automáticamente. |
 | **Mockups** |  |
 | **Autor** | @Cristhian Corredor |
 
+### Revisión
+| Criterio | Comentario | Realizado por | Solucionado |
+| :--- | :--- | :--- | :--- |
+| Completo | << Comentario >> | @Cristhian Corredor | << Si/No >> |
+| Consistente | << Comentario >> | @Cristhian Corredor | << Si/No >> |
+
 ---
 
-## HU002: Gestión de aforo y capacidad máxima
+## HU002: Configuración de Capacidad de Aforo
 | Identificador | HU002 |
 | :--- | :--- |
-| **Nombre** | Gestión de aforo máximo |
-| **Descripción** | **Como** administrador, **quiero** definir la capacidad total de asistentes permitidos en el evento, **para** garantizar la seguridad del lugar y evitar la sobreventa de entradas. Este valor servirá como el límite superior para la distribución posterior de boletas por cada zona. |
-| **Criterios de aceptación** | * El sistema debe permitir solo valores numéricos enteros.<br>* El valor ingresado debe guardarse como el atributo `capacidad_maxima` en la entidad Evento. |
-| **Mockups** |  |
+| **Nombre** | Configuración de aforo total |
+| **Descripción** | **Como** administrador, **quiero** establecer la capacidad máxima permitida para el evento, **para** garantizar que la infraestructura del lugar soporte la asistencia y evitar problemas legales por sobrecupo. Este valor será el pivote para la distribución de boletas en las zonas comerciales. |
+| **Criterios de aceptación** | * El sistema debe permitir solo valores numéricos positivos.<br>* El aforo configurado no puede ser modificado una vez iniciada la venta de boletas. |
 | **Autor** | @Cristhian Corredor |
 
 ---
 
-## HU003: Configuración de localidades y precios
+## HU003: Segmentación de Localidades y Precios
 | Identificador | HU003 |
 | :--- | :--- |
-| **Nombre** | Configuración de precios por zona |
-| **Descripción** | **Como** administrador, **quiero** configurar obligatoriamente las tres zonas del evento (A, B y C) con sus precios fijos de $200.000, $100.000 y $50.000 respectivamente, **para** que el sistema pueda calcular automáticamente los totales durante el proceso de compra de los clientes. |
-| **Criterios de aceptación** | * No se debe permitir la creación del evento si no se definen las tres zonas.<br>* Los precios deben ser inmodificables por el usuario para cumplir con el requerimiento de negocio. |
-| **Mockups** |  |
+| **Nombre** | Segmentación de localidades y precios |
+| **Descripción** | **Como** administrador, **quiero** configurar el aforo específico para las tres zonas obligatorias (A, B y C) vinculando sus precios de $200k, $100k y $50k respectivamente, **para** ofrecer una oferta diversificada a los usuarios según su capacidad adquisitiva. |
+| **Criterios de aceptación** | * El sistema debe validar la existencia de las 3 zonas.<br>* Los precios deben cargarse por defecto según la regla de negocio establecida. |
 | **Autor** | @Cristhian Corredor |
 
 ---
 
-## HU004: Control de restricción técnica de inventario
+## HU004: Validación de Integridad de Inventario
 | Identificador | HU004 |
 | :--- | :--- |
-| **Nombre** | Restricción de 10,000 boletas |
-| **Descripción** | **Como** sistema de control, **quiero** validar que la suma de las boletas asignadas a la Zona A, Zona B y Zona C no exceda las 10,000 unidades, **para** asegurar la estabilidad del sistema y cumplir con las limitaciones de capacidad técnica definidas para este proyecto. |
-| **Criterios de aceptación** | * El sistema debe mostrar un error en tiempo real si la suma > 10,000.<br>* Se debe bloquear el botón "Guardar Evento" hasta que la validación sea exitosa. |
-| **Mockups** |  |
+| **Nombre** | Validación de límite 10,000 boletas |
+| **Descripción** | **Como** servicio de validación de backend, **quiero** sumar las cantidades asignadas a cada zona y contrastarlas contra el límite técnico de 10,000 unidades, **para** asegurar que la carga transaccional del sistema se mantenga dentro de los parámetros de rendimiento diseñados. |
+| **Criterios de aceptación** | * El sistema debe bloquear la creación del evento si la suma > 10,000.<br>* Debe disparar una alerta sonora o visual en la interfaz administrativa. |
 | **Autor** | @Cristhian Corredor |
 
 ---
 
-## HU005: Catálogo público de eventos activos
+## HU005: Catálogo Maestro de Eventos Activos
 | Identificador | HU005 |
 | :--- | :--- |
-| **Nombre** | Catálogo de eventos disponibles |
-| **Descripción** | **Como** usuario final, **quiero** visualizar una lista de todos los eventos que tienen boletas disponibles, **para** poder navegar entre las diferentes opciones culturales o deportivas y seleccionar la que más me interese para asistir. |
-| **Criterios de aceptación** | * La lista debe mostrar: Nombre, Fecha, Lugar y un botón de "Ver Disponibilidad".<br>* Los eventos cuya fecha ya pasó deben ocultarse automáticamente del catálogo. |
+| **Nombre** | Catálogo maestro de eventos |
+| **Descripción** | **Como** usuario final, **quiero** visualizar una galería organizada de eventos disponibles con su información básica, **para** decidir a qué espectáculo deseo asistir. El catálogo debe ser dinámico y mostrar solo eventos que aún tengan stock o estén vigentes por fecha. |
+| **Criterios de aceptación** | * Los eventos deben mostrar: Título, Fecha y Ubicación.<br>* Debe incluir un call-to-action de "Reservar Ahora". |
 | **Mockups** |  |
 | **Autor** | @Cristhian Corredor |
 
 ---
 
-## HU006: Disponibilidad dinámica por ubicación
+## HU006: Monitor de Disponibilidad por Zona
 | Identificador | HU006 |
 | :--- | :--- |
-| **Nombre** | Disponibilidad por zona en tiempo real |
-| **Descripción** | **Como** usuario, **quiero** ver cuántas boletas quedan disponibles específicamente en la Zona A, B y C de un evento seleccionado, **para** tomar una decisión de compra basada en mi presupuesto y en el stock real antes de iniciar el proceso de registro. |
-| **Criterios de aceptación** | * El stock mostrado debe descontar las boletas en estado "Reservada" y "Pagada".<br>* Si una zona llega a 0, debe mostrarse la etiqueta "Agotado". |
-| **Mockups** |  |
+| **Nombre** | Monitor de stock por zona |
+| **Descripción** | **Como** usuario interesado, **quiero** consultar la disponibilidad numérica de entradas en la Zona A, B y C, **para** no perder tiempo intentando comprar en una localidad que ya se encuentra agotada o con sobre-reserva. |
+| **Criterios de aceptación** | * Mostrar el conteo exacto de boletas libres.<br>* Refrescar la disponibilidad cada vez que se carga la página del evento. |
 | **Autor** | @Cristhian Corredor |
 
 ---
 
-## HU007: Selección multizona en la reserva
+## HU007: Gestión de Reserva Multizona
 | Identificador | HU007 |
 | :--- | :--- |
-| **Nombre** | Selección de boletas en múltiples zonas |
-| **Descripción** | **Como** usuario, **quiero** tener la posibilidad de agregar a mi carrito de compra boletas de diferentes zonas (ej. 2 de Zona A y 1 de Zona B), **para** gestionar un solo proceso de pago aunque mis acompañantes se ubiquen en diferentes localidades. |
-| **Criterios de aceptación** | * El sistema debe permitir agregar múltiples ítems al carrito antes de proceder al checkout.<br>* Se debe mostrar un subtotal desglosado por zona y un total general. |
+| **Nombre** | Reserva de boletas multizona |
+| **Descripción** | **Como** usuario, **quiero** seleccionar diferentes cantidades de boletas en distintas zonas (Ej: 1 en A y 2 en C) en un único pedido, **para** facilitar la compra grupal cuando los asistentes tienen diferentes preferencias de ubicación dentro del recinto. |
+| **Criterios de aceptación** | * Permitir la adición de múltiples zonas al resumen de compra.<br>* Calcular el subtotal por zona y el total de la transacción automáticamente. |
 | **Mockups** |  |
 | **Autor** | @Cristhian Corredor |
 
 ---
 
-## HU008: Captura de datos personales del cliente
+## HU008: Captura de Identidad del Comprador
 | Identificador | HU008 |
 | :--- | :--- |
-| **Nombre** | Registro de datos del comprador |
-| **Descripción** | **Como** usuario, **quiero** ingresar mi nombre completo y mi número de identificación único en el formulario de compra, **para** que la reserva quede vinculada legalmente a mi identidad y pueda realizar reclamos o consultas posteriores con mis datos. |
-| **Criterios de aceptación** | * El campo identificación debe validar que solo contenga números.<br>* El nombre no debe permitir caracteres especiales. |
-| **Mockups** |  |
+| **Nombre** | Captura de identidad del comprador |
+| **Descripción** | **Como** usuario, **quiero** ingresar mi nombre legal y número de identificación en el checkout, **para** que las entradas queden registradas bajo mi titularidad y evitar fraudes o suplantaciones en el ingreso al evento. |
+| **Criterios de aceptación** | * Campos obligatorios: Nombre y Cédula/ID.<br>* El campo ID debe aceptar únicamente caracteres numéricos. |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU009: Límite de compra por identificación
+## HU009: Control de Políticas Anti-Acaparamiento
 | Identificador | HU009 |
 | :--- | :--- |
 | **Nombre** | Límite de 10 boletas por usuario |
-| **Descripción** | **Como** sistema de seguridad, **quiero** verificar que el número de identificación ingresado no posea más de 10 boletas asociadas (sumando reservas actuales y compras previas), **para** prevenir prácticas de acaparamiento o reventa ilegal de entradas. |
-| **Criterios de aceptación** | * Al intentar agregar más de 10 boletas, el sistema debe arrojar una alerta de "Límite excedido".<br>* Se debe validar contra la base de datos antes de permitir el paso a la pasarela de pago. |
-| **Mockups** |  |
+| **Descripción** | **Como** sistema de seguridad, **quiero** validar que la identificación ingresada no supere el tope de 10 boletas totales por evento, **para** mitigar el riesgo de reventa masiva y garantizar una distribución justa de las entradas entre el público. |
+| **Criterios de aceptación** | * Sumar reservas previas + intento de compra actual.<br>* Bloquear transacción si el total excede 10. |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU010: Pasarela de selección de métodos de pago
+## HU010: Interfaz de Pasarela de Pagos
 | Identificador | HU010 |
 | :--- | :--- |
-| **Nombre** | Selección de métodos de pago |
-| **Descripción** | **Como** usuario, **quiero** elegir entre Tarjeta de Crédito, Tarjeta de Débito o PSE como mi medio de pago preferido, **para** contar con diferentes alternativas financieras según mi disponibilidad de fondos y comodidad. |
-| **Criterios de aceptación** | * El sistema debe mostrar los logos de los métodos de pago disponibles.<br>* Una vez seleccionado, se deben habilitar los campos correspondientes a cada entidad bancaria. |
-| **Mockups** |  |
+| **Nombre** | Interfaz de selección de medios de pago |
+| **Descripción** | **Como** usuario, **quiero** elegir entre Tarjeta Crédito, Débito o PSE en el paso final del checkout, **para** utilizar el canal financiero que más se ajuste a mis necesidades y seguridad bancaria personal. |
+| **Criterios de aceptación** | * Mostrar iconos legibles de cada medio de pago.<br>* Redirigir a la interfaz de captura de datos financieros según la opción elegida. |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU011: Temporizador de reserva y bloqueo de stock
+## HU011: Sistema de Cronometría de Reservas
 | Identificador | HU011 |
 | :--- | :--- |
-| **Nombre** | Temporizador de reserva 24 horas |
-| **Descripción** | **Como** sistema de inventario, **quiero** que al momento de generar la reserva se inicie un temporizador de 24 horas, **para** asegurar que las boletas no queden bloqueadas indefinidamente. Si el pago no se reporta en este tiempo, el stock debe liberarse automáticamente para otros compradores. |
-| **Criterios de aceptación** | * La boleta debe nacer con estado "Reservada".<br>* Se debe registrar la `fecha_expiracion` (Fecha actual + 24h) en la tabla de Reservas. |
-| **Mockups** |  |
+| **Nombre** | Cronometría de reserva (24h) |
+| **Descripción** | **Como** motor de base de datos, **quiero** asignar un timestamp de expiración de 24 horas a cada reserva generada, **para** garantizar que el stock no pagado regrese al mercado y el flujo de ventas no se vea interrumpido por transacciones abandonadas. |
+| **Criterios de aceptación** | * Marcar boletas como "Reservada".<br>* Programar tarea automática (cron) para liberar boletas tras 24h sin pago. |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU012: Módulo de reporte de comprobante de pago
+## HU012: Módulo de Notificación de Pago
 | Identificador | HU012 |
 | :--- | :--- |
-| **Nombre** | Registro de comprobante de pago |
-| **Descripción** | **Como** usuario que ya realizó el pago fuera de línea o por transferencia, **quiero** ingresar el número de comprobante y el valor pagado en el sistema, **para** notificar a la administración que mi reserva debe ser validada y convertida en una compra final. |
-| **Criterios de aceptación** | * El usuario debe ingresar su identificación para cargar sus reservas pendientes.<br>* El número de comprobante es un campo de texto obligatorio. |
-| **Mockups** |  |
+| **Nombre** | Módulo de reporte de comprobante |
+| **Descripción** | **Como** usuario con reserva activa, **quiero** ingresar el número de referencia de mi comprobante y el monto transferido, **para** que el equipo administrativo o el sistema procedan con la verificación manual o automática de mis fondos. |
+| **Criterios de aceptación** | * Formulario de carga de número de comprobante.<br>* El sistema debe localizar la reserva mediante la identificación del usuario. |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU013: Validación y conciliación de pagos exitosos
+## HU013: Motor de Conciliación Financiera
 | Identificador | HU013 |
 | :--- | :--- |
-| **Nombre** | Conciliación de valores y asignación |
-| **Descripción** | **Como** sistema, **quiero** comparar el valor reportado por el usuario contra el valor total de la reserva generada, **para** asegurar que el pago sea completo. Si la conciliación es exitosa, el estado de las boletas debe cambiar automáticamente a "Pagada" y vincularse definitivamente al usuario. |
-| **Criterios de aceptación** | * Si el valor reportado < valor reserva, se debe mantener el estado "Reservada".<br>* Se debe generar un log de la transacción exitosa. |
-| **Mockups** |  |
+| **Nombre** | Motor de conciliación de pagos |
+| **Descripción** | **Como** sistema contable, **quiero** contrastar el valor reportado por el usuario con el valor liquidado en la reserva, **para** actualizar el estado de las entradas a "PAGADA" de manera segura y definitiva, emitiendo el comprobante digital correspondiente. |
+| **Criterios de aceptación** | * Solo se cambia a "PAGADA" si la diferencia es cero.<br>* Notificar al usuario vía pantalla el cambio de estado exitoso. |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU014: Historial de transacciones y estados
+## HU014: Tablero de Historial y Trazabilidad
 | Identificador | HU014 |
 | :--- | :--- |
-| **Nombre** | Consulta de historial de compras |
-| **Descripción** | **Como** usuario, **quiero** ingresar mi número de identificación en una sección de "Mis Compras" para ver un listado de mis eventos, boletas adquiridas, zonas, valores pagados y el estado actual (Reservada/Pagada), **para** tener un comprobante digital de mis movimientos. |
-| **Criterios de aceptación** | * Se debe mostrar el listado en una tabla organizada por fecha.<br>* Si existen muchos registros, se debe habilitar una barra de desplazamiento (scroll). |
+| **Nombre** | Trazabilidad de compras de usuario |
+| **Descripción** | **Como** usuario, **quiero** consultar un tablero histórico de mis interacciones con el sistema usando mi ID, **para** verificar si mis boletas están confirmadas, descargarlas o ver cuánto tiempo queda para que expire una reserva pendiente de pago. |
+| **Criterios de aceptación** | * Mostrar tabla con: Evento, Cantidad, Zonas, Valor y Estado.<br>* Habilitar scroll para usuarios con historial extenso. |
 | **Mockups** |  |
 | **Autor** | @Sebastian Idarraga |
 
 ---
 
-## HU015: Documentación técnica del modelo de clases
+## HU015: Documentación del Modelo Conceptual
 | Identificador | HU015 |
 | :--- | :--- |
-| **Nombre** | Actualización del diagrama de clases |
-| **Descripción** | **Como** responsable técnico del proyecto, **quiero** asegurar que el diagrama de clases de la aplicación se actualice según los requerimientos finales de venta y reserva, **para** garantizar que el código y la documentación arquitectónica sean consistentes y faciliten el mantenimiento futuro. |
-| **Criterios de aceptación** | * El diagrama debe incluir las clases: Evento, Boleta, Zona, Usuario y Pago.<br>* Se deben representar correctamente las relaciones (ej. Un Evento tiene muchas Zonas). |
-| **Mockups** |  |
+| **Nombre** | Diagrama de clases UML |
+| **Descripción** | **Como** arquitecto de software, **quiero** mantener actualizado el diagrama de clases que incluya las entidades Evento, Boleta, Zona, Usuario y Pago, **para** facilitar la escalabilidad del sistema y la inducción de nuevos desarrolladores al equipo técnico. |
+| **Criterios de aceptación** | * Incluir relaciones 1:N entre Evento y Zonas.<br>* Incluir estados de la entidad Boleta (Libre, Reservada, Pagada). |
 | **Autor** | @Sebastian Idarraga |
-
-### Revisión General (INVEST)
-| Criterio | Comentario | Realizado por | Solucionado |
-| :--- | :--- | :--- | :--- |
-| Independiente | Cada historia puede desarrollarse por separado. | @equipo | Si |
-| Negociable | Los detalles técnicos pueden ajustarse en el sprint. | @equipo | Si |
-| Valiosa | Todas aportan al flujo de negocio de boletería. | @equipo | Si |
-| Estimable | Tienen un alcance claro para ser puntuadas. | @equipo | Si |
-| Sized (Small) | Divididas en 15 para no ser épicas. | @equipo | Si |
-| Testeable | Cuentan con criterios de aceptación claros. | @equipo | Si |
