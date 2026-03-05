@@ -1,24 +1,19 @@
-# Sistema de Gestión de Boletería - Backlog General
+# Historias de Usuario
 
-Bienvenido a la documentación de requisitos del sistema. Este proyecto se divide en 15 Historias de Usuario (HU) diseñadas bajo criterios INVEST.
-
-## Índice de Historias
 | Código | Nombre | PU | Prioridad | Responsable |
 | :--- | :--- | :--- | :--- | :--- |
-| [[HU001]] | Definición logística del evento | S | Alta | @Cristhian Corredor |
-| [[HU002]] | Configuración de aforo total | S | Alta | @Cristhian Corredor |
-| [[HU003]] | Segmentación de localidades | M | Alta | @Cristhian Corredor |
-| [[HU004]] | Validación límite 10k boletas | XS | Alta | @Cristhian Corredor |
-| [[HU005]] | Catálogo maestro de eventos | M | Media | @Cristhian Corredor |
-| [[HU006]] | Monitor de stock por zona | S | Media | @Cristhian Corredor |
-| [[HU007]] | Reserva multizona | L | Alta | @Cristhian Corredor |
-| [[HU008]] | Captura identidad comprador | S | Alta | @Sebastian Idarraga |
-| [[HU009]] | Límite 10 boletas por usuario | S | Alta | @Sebastian Idarraga |
-| [[HU010]] | Interfaz de medios de pago | M | Alta | @Sebastian Idarraga |
-| [[HU011]] | Cronometría de reserva (24h) | L | Media | @Sebastian Idarraga |
-| [[HU012]] | Módulo de reporte de pago | M | Alta | @Sebastian Idarraga |
-| [[HU013]] | Motor de conciliación | L | Alta | @Sebastian Idarraga |
-| [[HU014]] | Trazabilidad de compras | M | Baja | @Sebastian Idarraga |
-| [[HU015]] | Diagrama de clases UML | M | Media | @Sebastian Idarraga |
+| [HU001](HU001) | Registro y Parametrización de Eventos | S | Alta | @Cristhian Corredor |
+| [HU002](HU002) | Configuración de Aforo y Segmentación | M | Alta | @Cristhian Corredor |
+| [HU003](HU003) | Catálogo de Exhibición Comercial | S | Media | @Cristhian Corredor |
+| [HU004](HU004) | Monitor de Disponibilidad en Tiempo Real | S | Media | @Cristhian Corredor |
+| [HU005](HU005) | Motor de Reserva y Bloqueo de Stock | L | Alta | @Cristhian Corredor |
+| [HU006](HU006) | Registro de Identidad del Comprador | S | Alta | @Sebastian Idarraga |
+| [HU007](HU007) | Validación de Políticas Anti-Acaparamiento | M | Alta | @Sebastian Idarraga |
+| [HU008](HU008) | Reporte de Comprobante de Pago | M | Alta | @Sebastian Idarraga |
+| [HU009](HU009) | Conciliación y Confirmación Transaccional | L | Alta | @Sebastian Idarraga |
+| [HU010](HU010) | Tablero de Historial y Trazabilidad | M | Baja | @Sebastian Idarraga |
 
-PU = Talla de camiseta
+**PU= Talla de camisetas**
+
+## Información complementaria
+La descripción de las historias de usuario deberían implementar unos criterios mínimos llamados en metodología ágil como **INVEST**.
