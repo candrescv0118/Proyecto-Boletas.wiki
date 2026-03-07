@@ -12,11 +12,3 @@
 | [HU008](HU008.md) | Conciliación y Asignación de Boletas | L | Alta | @Sebastian Idarraga |
 | [HU009](HU009.md) | Gestión de Reservas Expiradas (24h) | L | Alta | @Sebastian Idarraga |
 | [HU010](HU010.md) | Historial de Compras y Estados | M | Baja | @Sebastian Idarraga |
-
-**PU = Talla de Camisetas (Estimation Size)**
-
----
-
-## División de Responsabilidades
-
-### 🛠️ Módulo de Configuración y Prevent
