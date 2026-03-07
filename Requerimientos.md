@@ -1,12 +1,17 @@
-# Requerimientos Funcionales
+# Especificación de Requerimientos Funcionales
 
 | Código | Descripción | Rol | Usuario Funcional |
 | :--- | :--- | :--- | :--- |
-| **RQ-01** | Como usuario deseo crear un evento, con fecha, hora, nombre del evento, lugar, patrocinador del evento, numero de boletas, cantidad de boletas por cada ubicación, 3 ubicaciones, precios: zona A 200000, zona B 100000, zona C 50000, 10000 boletas máximo. | @Vinni | Administrador |
-| **RQ-02** | Como usuario quiero comprar boletas para un evento, seleccionar el evento, la zona, y el número de boletas, debe permitirme seleccionar, el método del pago con el cual haría el pago, tarjeta de crédito o debito, o PSE. | @Vinni | Comprador |
-| **RQ-03** | Puedo comprar boletas de diferentes zonas, pero máximo puedo comprar 10, dentro del registro de la compra debe insertar nombre, numero de identificación. | @Vinni | Comprador |
-| **RQ-04** | Como usuario quiero reportar el pago de las boletas reservadas, para lo cual debe solicitarme mi número de identificación, y si existe en el sistema, permitirme registrar el número de comprobante con el valor pagado, si el valor concuerda con el valor de las boletas, las boletas deben asignarse al comprador. | @Vinni | Comprador |
-| **RQ-05** | Las boletas deben mantenerse reservadas para el usuario 24 horas, si en ese tiempo no se registra el pago deben quedar otra vez disponibles. | @Vinni | Sistema |
-| **RQ-06** | Como usuario quisiera ver el listado de la compra de las boletas de los eventos que he realizado, y verificar el estado, ver nombre del evento, boletas compradas, ubicaciones, el valor pagado o que se debe pagar y el estado "RESERVADA / PAGADA". | @Vinni | Comprador |
-| **RQ-07** | Como usuario quisiera ver la lista de los eventos disponibles, la fecha del evento nombre del evento y boletas disponibles por localidad y desde allí poder redirigir a la reserva de la boleta. | @Vinni | Comprador |
-| **RQ-08** | El diagrama de clases debe coincidir con la aplicación, y se debería actualizar. | @Vinni | Desarrollador |
+| **RQ-01** | Como usuario quiero crear un evento con hora, nombre evento, fecha, lugar y patrocinador del evento, número de boletas y número de boletas por cada una de las 3 ubicaciones: Zona A: 200.000, Zona B: 100.000, Zona C: 50.000. El límite máximo total es de 10.000 boletas. | @Vinni | Giovanni |
+| **RQ-02** | Como usuario quiero comprar boletas para un evento. Los datos requeridos son: nombre del evento, identificación de la zona y número de boletas, y también deberá permitirme seleccionar el método de pago (tarjeta de crédito, débito o PSE). | @Vinni | Giovanni |
+| **RQ-03** | Como usuario puedo comprar boletas de diferentes zonas, pero máximo puedo comprar 10. Dentro del registro de la compra debe digitar nombre e identificación del comprador (cédula). | @Vinni | Giovanni |
+| **RQ-04** | Como usuario quiero reportar el pago de las boletas reservadas, para lo cual debe solicitarme mi número de identificación y, si existe en el sistema, permitirme registrar el número de comprobante. Si el valor pagado concuerda con el valor de las boletas, las boletas se le registrarán al comprador. | @Vinni | Giovanni |
+| **RQ-05** | Las boletas deben mantenerse reservadas para el usuario hasta 24 horas; si pasa ese tiempo deben quedar libres (para eso se usará un archivo de propiedades). | @Vinni | Giovanni |
+| **RQ-06** | Como usuario quisiera ver listado de las compras de las boletas de los eventos que yo he realizado y ver su estado: nombre del evento, número de boletas compradas, ubicaciones (ejemplo: K11), valor que se debe pagar, el estado (reservada, pagada o cancelada por no pago) y fecha del evento. Ordenadas por fecha, la más reciente primero. | @Vinni | Giovanni |
+| **RQ-07** | Como usuario quisiera ver la lista de los eventos disponibles, con la fecha del evento, nombre del evento y boletas disponibles por zona (localidad), y desde ahí poder redirigir a la reserva de las boletas. | @Vinni | Giovanni |
+| **RQ-08** | Como usuario quiero iniciar sesión en el sistema. Los datos requeridos son: nombre, número de identificación (cédula) y correo electrónico, para poder realizar la compra, reserva, reporte de pago y consulta de mis boletas. | @Vinni | Giovanni |
+
+---
+
+## Modelo de Datos y Lógica
+El sistema debe garantizar que el diagrama de clases coincida con la aplicación y se actualice según estos requerimientos funcionales.
